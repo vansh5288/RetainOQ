@@ -1,0 +1,37 @@
+{
+  "model_version": "churn-model-v1",
+  "winner": "broad_logistic_regression",
+  "cross_validation_average_precision": {
+    "contract_tenure_logistic_baseline": 0.5158102794180314,
+    "broad_logistic_regression": 0.6614299044509414,
+    "broad_random_forest": 0.6099956616633034
+  },
+  "test_average_precision": 0.6334285921532531,
+  "test_size": 1409,
+  "overall_churn_rate": 0.2654364797728886,
+  "precision_at_100": 0.73,
+  "lift_at_100": 2.750187165775401,
+  "top_100_count": 100,
+  "features_used": [
+    "SeniorCitizen",
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "dataset": "full data/telco_churn.csv"
+}
