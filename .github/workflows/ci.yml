@@ -23,7 +23,7 @@ jobs:
       - name: Train model & populate SQLite database
         run: python -m backend.training
       - name: Run pytest suite
-        run: pytest -q tests backend/tests
+        run: python -m pytest -q tests backend/tests
 
   frontend:
     name: Frontend Tests & Build
