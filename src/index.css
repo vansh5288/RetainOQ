@@ -6,10 +6,28 @@
 }
 
 @layer base {
+  :root {
+    --bg-canvas: #F7F9FA;
+    --bg-card: #FFFFFF;
+    --color-primary: #006D70;
+    --color-secondary: #139D91;
+    --text-primary: #17212B;
+    --text-secondary: #64748B;
+    --color-positive: #16A34A;
+    --color-warning: #F59E0B;
+    --color-danger: #DC2626;
+    --border-subtle: #E2E8F0;
+  }
+
   html {
     font-family: var(--font-sans);
-    color: #111827;
-    background-color: #ffffff;
+    color: #17212B;
+    background-color: #F7F9FA;
+  }
+
+  body {
+    background-color: #F7F9FA;
+    color: #17212B;
   }
 
   .tabular-nums {

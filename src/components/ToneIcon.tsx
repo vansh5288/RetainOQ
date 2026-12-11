@@ -8,10 +8,10 @@ interface ToneIconProps {
 }
 
 const TONE_CLASSES: Record<AccentTone, { bg: string; fg: string }> = {
-  teal: { bg: 'bg-[#D6F0E8]', fg: 'text-[#0D7A74]' },
-  coral: { bg: 'bg-[#FEE8E3]', fg: 'text-[#E86452]' },
-  amber: { bg: 'bg-[#FEF3D6]', fg: 'text-[#D98218]' },
-  sage: { bg: 'bg-[#E1F4E7]', fg: 'text-[#3B9A62]' },
+  teal: { bg: 'bg-[#E6F4F4]', fg: 'text-[#006D70]' },
+  coral: { bg: 'bg-[#FEE2E2]', fg: 'text-[#DC2626]' },
+  amber: { bg: 'bg-[#FEF3C7]', fg: 'text-[#D97706]' },
+  sage: { bg: 'bg-[#DCFCE7]', fg: 'text-[#16A34A]' },
 };
 
 export function ToneIcon({ kind, tone, size = 'md' }: ToneIconProps) {

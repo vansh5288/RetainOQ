@@ -1,9 +1,10 @@
 import { ArrowDown, ArrowUp, Check, FileText, Upload } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { AutoChartsPanel } from '../components/AutoChartsPanel';
+import { ToneIcon } from '../components/ToneIcon';
 import { computeColumnProfiles, computeSegmentCounts, filterRowsBySegment } from '../data/datasets';
-import type { OverviewResponse } from '../lib/api';
+import type { OverviewResponse } from '../services/api';
 import type { AccentTone, ColumnType, Dataset, SegmentCount } from '../types/dataset';
-import { ToneIcon } from './ToneIcon';
 
 interface OverviewViewProps {
   dataset: Dataset;
@@ -28,10 +29,10 @@ const CATEGORY_CARDS: Array<{
 ];
 
 const BAR_COLORS: Record<AccentTone, string> = {
-  teal: '#0D7A74',
-  coral: '#FA7F6F',
-  sage: '#82C49A',
-  amber: '#FBBF42',
+  teal: '#006D70',
+  coral: '#DC2626',
+  sage: '#16A34A',
+  amber: '#F59E0B',
 };
 
 const TYPE_DISPLAY_LABELS: Record<ColumnType, string> = {
@@ -110,7 +111,6 @@ export function OverviewView({
     [segmentCounts]
   );
 
-  // Preserve exact Stitch row order (Sales, Quantity, Discount, Region) until user clicks a sort header
   const sortedProfiles = useMemo(() => {
     if (!userSorted) {
       return profiles;
@@ -135,7 +135,6 @@ export function OverviewView({
     }
   };
 
-  // Axis scale calculation matching 0..500 cleanly for retail_sales_2025, or dynamic round max
   const maxBarCount = useMemo(() => {
     const rawMax = Math.max(10, ...segmentCounts.map((s) => s.count));
     if (rawMax <= 500 && rawMax >= 450) return 500;
@@ -161,21 +160,20 @@ export function OverviewView({
 
   return (
     <div className="mx-auto max-w-[1440px] px-6 py-7 lg:px-8">
-      {/* Page Header Row */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-[28px] font-bold tracking-tight text-gray-900 leading-tight">
+          <h1 className="text-[28px] font-bold tracking-tight text-[#17212B] leading-tight">
             Dataset overview
           </h1>
-          <div className="mt-1.5 flex flex-wrap items-center gap-2.5 text-sm text-gray-600">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-gray-900">
-              <FileText className="h-4 w-4 text-gray-500" aria-hidden="true" />
+          <div className="mt-1.5 flex flex-wrap items-center gap-2.5 text-sm text-[#64748B]">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#17212B]">
+              <FileText className="h-4 w-4 text-[#64748B]" aria-hidden="true" />
               {dataset.fileName}
             </span>
-            <span className="text-gray-300" aria-hidden="true">
+            <span className="text-[#CBD5E1]" aria-hidden="true">
               |
             </span>
-            <span className="tabular-nums text-gray-500">
+            <span className="tabular-nums text-[#64748B]">
               {liveOverview && dataset.id === 'telco_churn_live'
                 ? `${liveOverview.total_customers.toLocaleString()} historical rows · ${dataset.rows.length.toLocaleString()} held-out scored · ${dataset.columns.length} columns`
                 : `${dataset.rows.length.toLocaleString()} rows · ${dataset.columns.length} columns`}
@@ -186,22 +184,20 @@ export function OverviewView({
         <button
           type="button"
           onClick={onOpenImportModal}
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#0D7A74] px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#0A645F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D7A74] whitespace-nowrap shrink-0"
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#006D70] px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#00575A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006D70] whitespace-nowrap shrink-0"
         >
           <Upload className="h-4 w-4" aria-hidden="true" />
           Import dataset
         </button>
       </div>
 
-      <hr className="my-5 border-gray-200" />
+      <hr className="my-5 border-[#E2E8F0]" />
 
-      {/* Dataset Profile Section */}
       <section aria-labelledby="dataset-profile-heading">
-        <h2 id="dataset-profile-heading" className="text-[15.5px] font-bold text-gray-900">
+        <h2 id="dataset-profile-heading" className="text-[15.5px] font-bold text-[#17212B]">
           Dataset profile
         </h2>
 
-        {/* Row 1: 4 Category Selector Cards */}
         <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CATEGORY_CARDS.map((card) => {
             const count = categoryCounts[card.type];
@@ -215,30 +211,29 @@ export function OverviewView({
                   setSelectedColumnName(null);
                 }}
                 aria-pressed={isSelected}
-                className={`flex items-center justify-between rounded-xl px-4 py-3 text-left transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D7A74] ${
+                className={`flex items-center justify-between rounded-xl px-4 py-3 text-left transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006D70] ${
                   isSelected
-                    ? 'border-[1.5px] border-[#0D7A74] bg-[#F0FAF7]'
-                    : 'border border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50/70'
+                    ? 'border-[1.5px] border-[#006D70] bg-[#E6F4F4]/60'
+                    : 'border border-[#E2E8F0] bg-white hover:border-[#CBD5E1] hover:bg-[#F7F9FA]'
                 }`}
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <ToneIcon kind={card.type} tone={card.tone} />
                   <div className="min-w-0">
-                    <div className="text-[14.5px] font-bold text-gray-900 truncate">{card.label}</div>
-                    <div className="text-[13px] text-gray-600 tabular-nums">
+                    <div className="text-[14.5px] font-bold text-[#17212B] truncate">{card.label}</div>
+                    <div className="text-[13px] text-[#64748B] tabular-nums">
                       {count} {count === 1 ? 'column' : 'columns'}
                     </div>
                   </div>
                 </div>
                 {isSelected && (
-                  <Check className="h-4.5 w-4.5 shrink-0 text-[#0D7A74]" strokeWidth={2.5} aria-hidden="true" />
+                  <Check className="h-4.5 w-4.5 shrink-0 text-[#006D70]" strokeWidth={2.5} aria-hidden="true" />
                 )}
               </button>
             );
           })}
         </div>
 
-        {/* Row 2: Active Category Column Cards */}
         {activeCategoryColumns.length > 0 ? (
           <div
             className={`mt-4 grid gap-4 ${
@@ -258,16 +253,16 @@ export function OverviewView({
                   onClick={() =>
                     setSelectedColumnName((prev) => (prev === col.name ? null : col.name))
                   }
-                  className={`flex items-center gap-3.5 rounded-xl px-4 py-3 text-left transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D7A74] ${
+                  className={`flex items-center gap-3.5 rounded-xl px-4 py-3 text-left transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006D70] ${
                     isHighlighted
-                      ? 'border-[1.5px] border-[#0D7A74] bg-[#F5FBF9]'
-                      : 'border border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50/70'
+                      ? 'border-[1.5px] border-[#006D70] bg-[#E6F4F4]/40'
+                      : 'border border-[#E2E8F0] bg-white hover:border-[#CBD5E1] hover:bg-[#F7F9FA]'
                   }`}
                 >
                   <ToneIcon kind={col.type} tone={col.tone} />
                   <div className="min-w-0">
-                    <div className="text-[14.5px] font-bold text-gray-900 truncate">{col.name}</div>
-                    <div className="text-[13px] text-gray-600 tabular-nums">
+                    <div className="text-[14.5px] font-bold text-[#17212B] truncate">{col.name}</div>
+                    <div className="text-[13px] text-[#64748B] tabular-nums">
                       {col.validCount.toLocaleString()} valid values
                     </div>
                   </div>
@@ -276,24 +271,23 @@ export function OverviewView({
             })}
           </div>
         ) : (
-          <div className="mt-4 rounded-xl border border-dashed border-gray-200 bg-gray-50/60 px-4 py-3 text-sm text-gray-500">
+          <div className="mt-4 rounded-xl border border-dashed border-[#E2E8F0] bg-white px-4 py-3 text-sm text-[#64748B]">
             No {TYPE_DISPLAY_LABELS[selectedCategory].toLowerCase()} columns found in {dataset.fileName}.
           </div>
         )}
 
-        {/* Optional concise column inspection bar when a column summary card is clicked */}
         {selectedColumnProfile && (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gray-200 bg-gray-50/80 px-4 py-2.5 text-[13px] text-gray-700">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2.5 text-[13px] text-[#17212B]">
             <div className="flex flex-wrap items-center gap-4 tabular-nums">
-              <span className="font-semibold text-gray-900">{selectedColumnProfile.name} summary:</span>
+              <span className="font-semibold text-[#17212B]">{selectedColumnProfile.name} summary:</span>
               {selectedColumnProfile.type === 'numeric' && selectedColumnProfile.mean !== undefined ? (
                 <>
                   <span>Min: {selectedColumnProfile.min?.toLocaleString()}</span>
-                  <span className="text-gray-300">·</span>
+                  <span className="text-[#CBD5E1]">·</span>
                   <span>Median: {selectedColumnProfile.median?.toLocaleString()}</span>
-                  <span className="text-gray-300">·</span>
+                  <span className="text-[#CBD5E1]">·</span>
                   <span>Mean: {selectedColumnProfile.mean?.toLocaleString()}</span>
-                  <span className="text-gray-300">·</span>
+                  <span className="text-[#CBD5E1]">·</span>
                   <span>Max: {selectedColumnProfile.max?.toLocaleString()}</span>
                 </>
               ) : (
@@ -301,7 +295,7 @@ export function OverviewView({
                   <span>Unique values: {selectedColumnProfile.uniqueCount?.toLocaleString()}</span>
                   {selectedColumnProfile.topValue && (
                     <>
-                      <span className="text-gray-300">·</span>
+                      <span className="text-[#CBD5E1]">·</span>
                       <span>Most frequent: {selectedColumnProfile.topValue}</span>
                     </>
                   )}
@@ -311,7 +305,7 @@ export function OverviewView({
             <button
               type="button"
               onClick={() => setSelectedColumnName(null)}
-              className="text-xs font-medium text-[#0D7A74] hover:underline"
+              className="text-xs font-medium text-[#006D70] hover:underline"
             >
               Clear selection
             </button>
@@ -319,9 +313,8 @@ export function OverviewView({
         )}
       </section>
 
-      {/* Region Filter Row */}
       <div className="mt-5 flex flex-wrap items-center gap-2.5">
-        <span className="mr-1 text-sm font-bold text-gray-900">
+        <span className="mr-1 text-sm font-bold text-[#17212B]">
           {dataset.segmentColumn || 'Region'} filter:
         </span>
         {regionOptions.map((region) => {
@@ -332,10 +325,10 @@ export function OverviewView({
               type="button"
               onClick={() => onSegmentChange(region)}
               aria-pressed={isActive}
-              className={`whitespace-nowrap shrink-0 rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D7A74] ${
+              className={`whitespace-nowrap shrink-0 rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006D70] ${
                 isActive
-                  ? 'bg-[#0D7A74] font-semibold text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200/80 hover:text-gray-900'
+                  ? 'bg-[#006D70] font-semibold text-white'
+                  : 'border border-[#E2E8F0] bg-white text-[#17212B] hover:bg-[#F1F5F9]'
               }`}
             >
               {region}
@@ -344,19 +337,17 @@ export function OverviewView({
         })}
       </div>
 
-      {/* Bottom 2-Column Grid: Records by Region & Column Details */}
       <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-2 items-stretch">
-        {/* Left Card: Records by region */}
-        <section className="flex flex-col rounded-xl border border-gray-200 bg-white p-6">
+        <section className="flex flex-col rounded-xl border border-[#E2E8F0] bg-white p-6">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-[16.5px] font-bold text-gray-900">
+            <h2 className="text-[16.5px] font-bold text-[#17212B]">
               Records by {dataset.segmentColumn ? dataset.segmentColumn.toLowerCase() : 'region'}
             </h2>
             {activeSegment !== 'All' && (
               <button
                 type="button"
                 onClick={() => onSegmentChange('All')}
-                className="text-xs font-medium text-[#0D7A74] hover:underline"
+                className="text-xs font-medium text-[#006D70] hover:underline"
               >
                 Reset filter
               </button>
@@ -365,7 +356,6 @@ export function OverviewView({
 
           <div className="mt-5 flex-1">
             <div className="relative">
-              {/* Bar rows + vertical gridlines */}
               <div className="space-y-4">
                 {segmentCounts.map((item) => {
                   const widthPct = Math.max(2, (item.count / maxBarCount) * 100);
@@ -383,9 +373,9 @@ export function OverviewView({
                   return (
                     <div
                       key={item.label}
-                      className="group relative grid grid-cols-[96px_1fr] items-center gap-3"
+                      className="group relative grid grid-cols-[122px_1fr] items-center gap-3"
                     >
-                      <span className="truncate text-right text-[13px] font-medium text-gray-700">
+                      <span className="truncate text-right text-[13px] font-medium text-[#17212B]">
                         {item.label}
                       </span>
 
@@ -397,9 +387,8 @@ export function OverviewView({
                         onMouseEnter={() => setHoveredBar(item.label)}
                         onMouseLeave={() => setHoveredBar(null)}
                         aria-label={`${item.label}: ${item.count} records (${sharePct}%)`}
-                        className="relative flex h-7 w-full items-center text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D7A74]"
+                        className="relative flex h-7 w-full items-center text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006D70]"
                       >
-                        {/* Subtle background grid lines */}
                         <span
                           className="pointer-events-none absolute inset-0 flex justify-between"
                           aria-hidden="true"
@@ -407,7 +396,7 @@ export function OverviewView({
                           {xTicks.map((tick) => (
                             <span
                               key={tick}
-                              className="h-full border-l border-dashed border-gray-100 first:border-solid first:border-gray-300"
+                              className="h-full border-l border-dashed border-[#E2E8F0] first:border-solid first:border-[#CBD5E1]"
                             />
                           ))}
                         </span>
@@ -422,18 +411,17 @@ export function OverviewView({
                         />
                         <span
                           className={`relative z-10 ml-2.5 text-[13px] font-semibold tabular-nums transition-opacity ${
-                            isDimmed ? 'text-gray-400' : 'text-gray-800'
+                            isDimmed ? 'text-[#94A3B8]' : 'text-[#17212B]'
                           }`}
                         >
                           {item.count.toLocaleString()}
                         </span>
                       </button>
 
-                      {/* Hover Tooltip */}
                       {isHovered && (
-                        <div className="pointer-events-none absolute -top-9 left-24 z-20 rounded-md bg-gray-900 px-2.5 py-1 text-xs font-medium text-white shadow-sm whitespace-nowrap tabular-nums">
+                        <div className="pointer-events-none absolute -top-9 left-24 z-20 rounded-md bg-[#17212B] px-2.5 py-1 text-xs font-medium text-white shadow-sm whitespace-nowrap tabular-nums">
                           {item.label}: {item.count.toLocaleString()} records ({sharePct}%) ·{' '}
-                          {liveOverview && dataset.id === 'telco_churn_live'
+                          {liveOverview && dataset.id === 'telco_churn_live' && item.churnRate !== null && item.churnRate !== undefined
                             ? `Historical churn: ${item.churnRate}%`
                             : `Avg ${dataset.primaryMetricColumn}: ${item.avgValue.toLocaleString()}`}
                         </div>
@@ -443,16 +431,15 @@ export function OverviewView({
                 })}
               </div>
 
-              {/* X-Axis ticks */}
-              <div className="mt-3 grid grid-cols-[96px_1fr] gap-3">
+              <div className="mt-3 grid grid-cols-[122px_1fr] gap-3">
                 <span />
-                <div className="border-t border-gray-300 pt-1.5">
-                  <div className="flex justify-between text-[11.5px] font-medium text-gray-500 tabular-nums">
+                <div className="border-t border-[#CBD5E1] pt-1.5">
+                  <div className="flex justify-between text-[11.5px] font-medium text-[#64748B] tabular-nums">
                     {xTicks.map((tick) => (
                       <span key={tick}>{tick.toLocaleString()}</span>
                     ))}
                   </div>
-                  <div className="mt-1.5 text-center text-[12px] font-medium text-gray-600">
+                  <div className="mt-1.5 text-center text-[12px] font-medium text-[#64748B]">
                     Number of records
                   </div>
                 </div>
@@ -461,15 +448,14 @@ export function OverviewView({
           </div>
         </section>
 
-        {/* Right Card: Column details */}
-        <section className="flex flex-col rounded-xl border border-gray-200 bg-white p-6">
+        <section className="flex flex-col rounded-xl border border-[#E2E8F0] bg-white p-6">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-[16.5px] font-bold text-gray-900">Column details</h2>
+            <h2 className="text-[16.5px] font-bold text-[#17212B]">Column details</h2>
             {profiles.length > 4 && (
               <button
                 type="button"
                 onClick={() => setShowAllColumns((prev) => !prev)}
-                className="text-xs font-medium text-[#0D7A74] hover:underline whitespace-nowrap shrink-0"
+                className="text-xs font-medium text-[#006D70] hover:underline whitespace-nowrap shrink-0"
               >
                 {showAllColumns ? 'Show 4 columns' : `Show all ${profiles.length} columns`}
               </button>
@@ -479,19 +465,19 @@ export function OverviewView({
           <div className="mt-4 overflow-x-auto">
             <table className="w-full border-collapse text-left text-[13.5px]">
               <thead>
-                <tr className="border-b border-gray-200 text-[12.5px] font-medium text-gray-600">
+                <tr className="border-b border-[#E2E8F0] text-[12.5px] font-medium text-[#64748B]">
                   <th className="py-2.5 pr-3 font-medium">
                     <button
                       type="button"
                       onClick={() => handleSort('name')}
-                      className="inline-flex items-center gap-1 hover:text-gray-900"
+                      className="inline-flex items-center gap-1 hover:text-[#17212B]"
                     >
                       Column
                       {(!userSorted || sortKey === 'name') && (
                         sortDir === 'desc' && userSorted ? (
-                          <ArrowDown className="h-3.5 w-3.5 text-gray-500" />
+                          <ArrowDown className="h-3.5 w-3.5 text-[#64748B]" />
                         ) : (
-                          <ArrowUp className="h-3.5 w-3.5 text-gray-500" />
+                          <ArrowUp className="h-3.5 w-3.5 text-[#64748B]" />
                         )
                       )}
                     </button>
@@ -500,65 +486,49 @@ export function OverviewView({
                     <button
                       type="button"
                       onClick={() => handleSort('type')}
-                      className="inline-flex items-center gap-1 hover:text-gray-900"
+                      className="inline-flex items-center gap-1 hover:text-[#17212B]"
                     >
                       Type
                       {userSorted && sortKey === 'type' &&
-                        (sortDir === 'asc' ? (
-                          <ArrowUp className="h-3.5 w-3.5" />
-                        ) : (
-                          <ArrowDown className="h-3.5 w-3.5" />
-                        ))}
+                        (sortDir === 'asc' ? <ArrowUp className="h-3.5 w-3.5" /> : <ArrowDown className="h-3.5 w-3.5" />)}
                     </button>
                   </th>
                   <th className="px-3 py-2.5 font-medium">
                     <button
                       type="button"
                       onClick={() => handleSort('validCount')}
-                      className="inline-flex items-center gap-1 hover:text-gray-900"
+                      className="inline-flex items-center gap-1 hover:text-[#17212B]"
                     >
                       Valid values
                       {userSorted && sortKey === 'validCount' &&
-                        (sortDir === 'asc' ? (
-                          <ArrowUp className="h-3.5 w-3.5" />
-                        ) : (
-                          <ArrowDown className="h-3.5 w-3.5" />
-                        ))}
+                        (sortDir === 'asc' ? <ArrowUp className="h-3.5 w-3.5" /> : <ArrowDown className="h-3.5 w-3.5" />)}
                     </button>
                   </th>
                   <th className="px-3 py-2.5 font-medium">
                     <button
                       type="button"
                       onClick={() => handleSort('missingCount')}
-                      className="inline-flex items-center gap-1 hover:text-gray-900"
+                      className="inline-flex items-center gap-1 hover:text-[#17212B]"
                     >
                       Missing
                       {userSorted && sortKey === 'missingCount' &&
-                        (sortDir === 'asc' ? (
-                          <ArrowUp className="h-3.5 w-3.5" />
-                        ) : (
-                          <ArrowDown className="h-3.5 w-3.5" />
-                        ))}
+                        (sortDir === 'asc' ? <ArrowUp className="h-3.5 w-3.5" /> : <ArrowDown className="h-3.5 w-3.5" />)}
                     </button>
                   </th>
                   <th className="py-2.5 pl-3 text-right font-medium">
                     <button
                       type="button"
                       onClick={() => handleSort('validPercent')}
-                      className="inline-flex items-center justify-end gap-1 hover:text-gray-900"
+                      className="inline-flex items-center justify-end gap-1 hover:text-[#17212B]"
                     >
                       % Valid
                       {userSorted && sortKey === 'validPercent' &&
-                        (sortDir === 'asc' ? (
-                          <ArrowUp className="h-3.5 w-3.5" />
-                        ) : (
-                          <ArrowDown className="h-3.5 w-3.5" />
-                        ))}
+                        (sortDir === 'asc' ? <ArrowUp className="h-3.5 w-3.5" /> : <ArrowDown className="h-3.5 w-3.5" />)}
                     </button>
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200/80">
+              <tbody className="divide-y divide-[#E2E8F0]">
                 {visibleTableRows.map((col) => {
                   const isHighlighted = selectedColumnName === col.name;
                   return (
@@ -568,29 +538,29 @@ export function OverviewView({
                         setSelectedColumnName((prev) => (prev === col.name ? null : col.name))
                       }
                       className={`cursor-pointer transition-colors ${
-                        isHighlighted ? 'bg-[#F0FAF7]' : 'hover:bg-gray-50/80'
+                        isHighlighted ? 'bg-[#E6F4F4]/50' : 'hover:bg-[#F7F9FA]'
                       }`}
                     >
                       <td className="py-3 pr-3">
                         <div className="flex items-center gap-2.5">
                           <ToneIcon kind={col.type} tone={col.tone} size="sm" />
-                          <span className="font-semibold text-gray-900">{col.name}</span>
+                          <span className="font-semibold text-[#17212B]">{col.name}</span>
                         </div>
                       </td>
-                      <td className="px-3 py-3 text-gray-600">{TYPE_DISPLAY_LABELS[col.type]}</td>
+                      <td className="px-3 py-3 text-[#64748B]">{TYPE_DISPLAY_LABELS[col.type]}</td>
                       <td
                         className={`px-3 py-3 tabular-nums ${
                           col.type === 'categorical'
-                            ? 'font-semibold text-[#0D7A74]'
-                            : 'font-medium text-gray-800'
+                            ? 'font-semibold text-[#006D70]'
+                            : 'font-medium text-[#17212B]'
                         }`}
                       >
                         {col.validCount.toLocaleString()}
                       </td>
-                      <td className="px-3 py-3 tabular-nums text-gray-700">
+                      <td className="px-3 py-3 tabular-nums text-[#17212B]">
                         {col.missingCount.toLocaleString()}
                       </td>
-                      <td className="py-3 pl-3 text-right font-medium tabular-nums text-gray-800">
+                      <td className="py-3 pl-3 text-right font-medium tabular-nums text-[#17212B]">
                         {col.validPercent.toFixed(1)}%
                       </td>
                     </tr>
@@ -602,12 +572,13 @@ export function OverviewView({
         </section>
       </div>
 
-      {/* Footer record count bar */}
-      <div className="mt-6 border-t border-gray-200 pt-3.5 text-[13px] font-medium text-gray-700 tabular-nums">
+      <AutoChartsPanel dataset={dataset} filteredRows={filteredRows} liveOverview={liveOverview} />
+
+      <div className="mt-6 border-t border-[#E2E8F0] pt-3.5 text-[13px] font-medium text-[#64748B] tabular-nums">
         {filteredRows.length.toLocaleString()}{' '}
         {liveOverview && dataset.id === 'telco_churn_live' ? 'held-out scored records' : 'records'}
         {activeSegment !== 'All' && (
-          <span className="ml-2 text-gray-500">
+          <span className="ml-2 text-[#64748B]">
             · Filtered by {dataset.segmentColumn || 'Region'}: {activeSegment}
           </span>
         )}

@@ -1,5 +1,6 @@
 {
-  "model_version": "churn-model-v1",
+  "model_version": "churn-model-v2",
+  "winner": "xgboost_classifier",
   "features": [
     "SeniorCitizen",
     "tenure",
@@ -54,8 +55,11 @@
   ],
   "target": "Churn (Yes=1, No=0)",
   "split": {
-    "test_size": 0.2,
+    "train_size": 5634,
+    "test_size": 1409,
     "random_state": 42,
-    "stratified": true
+    "stratified": true,
+    "test_set_reused_from_v1": true,
+    "validation_note": "The 20% held-out split (1,409 rows, random_state=42) matches the v1 benchmark split for controlled comparison. Hyperparameter tuning used inner CV on training rows only; future production releases should reserve fresh out-of-time/external validation data."
   }
 }

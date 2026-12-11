@@ -1,8 +1,23 @@
-export type NavTab = 'overview' | 'import' | 'predictions' | 'performance';
+export type NavTab =
+  | 'overview'
+  | 'import'
+  | 'quality'
+  | 'predictions'
+  | 'explorer'
+  | 'performance'
+  | 'explainability'
+  | 'insights'
+  | 'reports';
 
 export type ColumnType = 'numeric' | 'categorical' | 'datetime' | 'identifier';
 
 export type AccentTone = 'teal' | 'coral' | 'amber' | 'sage';
+
+export type DatasetSourceKind =
+  | 'live_telco_api'
+  | 'uploaded_telco_scored'
+  | 'uploaded_general'
+  | 'demo_sample';
 
 export interface ColumnSchema {
   name: string;
@@ -26,6 +41,11 @@ export interface ColumnProfileStats {
   max?: number;
   mean?: number;
   median?: number;
+  stdDev?: number;
+  q1?: number;
+  q3?: number;
+  iqr?: number;
+  outlierCount?: number;
   uniqueCount?: number;
   topValue?: string;
 }
@@ -35,18 +55,29 @@ export interface SegmentCount {
   count: number;
   tone: AccentTone;
   avgValue: number;
-  churnRate: number;
+  churnRate?: number | null;
+}
+
+export interface CleaningLogEntry {
+  id: string;
+  action: string;
+  timestamp: string;
+  rowsAffected: number;
 }
 
 export interface Dataset {
   id: string;
   fileName: string;
   description: string;
+  sourceKind: DatasetSourceKind;
   columns: ColumnSchema[];
   rows: DataRow[];
+  originalRows?: DataRow[];
   segmentColumn: string;
   primaryMetricColumn: string;
   idColumn: string;
+  cleaningHistory?: CleaningLogEntry[];
+  sheetName?: string;
 }
 
 export interface ChurnPredictionRow {
@@ -55,37 +86,26 @@ export interface ChurnPredictionRow {
   segment: string;
   salesValue: number;
   quantityValue: number;
-  discountValue: number;
   churnProbability: number;
   riskTier: 'High' | 'Medium' | 'Low';
   topDriver: string;
   recommendedAction: string;
-  retentionLiftPotential: number;
+  historicalChurn?: boolean | null;
 }
 
-export interface FeatureImportanceItem {
-  feature: string;
-  importance: number;
-  direction: 'Increases churn' | 'Reduces churn';
-  tone: AccentTone;
+export interface CorrelationMatrix {
+  columns: string[];
+  matrix: number[][];
 }
 
-export interface ConfusionMatrixCounts {
-  truePositive: number;
-  falsePositive: number;
-  falseNegative: number;
-  trueNegative: number;
-}
-
-export interface ModelMetricsSummary {
-  modelName: string;
-  aucRoc: number;
-  precision: number;
-  recall: number;
-  f1Score: number;
-  accuracy: number;
-  calibrationError: number;
-  confusionMatrix: ConfusionMatrixCounts;
-  rocCurve: Array<{ fpr: number; tpr: number }>;
-  featureImportance: FeatureImportanceItem[];
+export interface DataQualitySummary {
+  totalRows: number;
+  totalColumns: number;
+  totalCells: number;
+  missingCells: number;
+  completenessPercent: number;
+  duplicateRowCount: number;
+  totalOutliers: number;
+  columnProfiles: ColumnProfileStats[];
+  correlation: CorrelationMatrix;
 }

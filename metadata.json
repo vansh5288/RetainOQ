@@ -1,6 +1,0 @@
-{
-  "name": "RetainIQ",
-  "description": "Customer dataset profiling, churn prediction analytics, and retention model diagnostics.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

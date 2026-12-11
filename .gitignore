@@ -1,8 +1,38 @@
+# Dependencies & virtual environments
 node_modules/
+.venv/
+venv/
+env/
+
+# Build & test outputs
 build/
 dist/
 coverage/
-.DS_Store
-*.log
-.env*
+.vite/
+.pytest_cache/
+htmlcov/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local databases & user-uploaded datasets
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/uploads/
+uploads/
+
+# Environment & credentials
+.env
+.env.*
 !.env.example
+*.pem
+*.key
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.log
+.ipynb_checkpoints/

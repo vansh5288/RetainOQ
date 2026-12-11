@@ -1,0 +1,162 @@
+{
+  "method": "SHAP (LinearExplainer / TreeExplainer)",
+  "sample_size": 400,
+  "base_value_log_odds": -1.030055,
+  "global_importance": [
+    {
+      "feature": "Contract",
+      "mean_abs_shap": 0.798871,
+      "relative_importance_pct": 28.22,
+      "mean_signed_shap": -0.117189,
+      "max_positive_shap": 0.825214,
+      "max_negative_shap": -1.569159
+    },
+    {
+      "feature": "tenure",
+      "mean_abs_shap": 0.407701,
+      "relative_importance_pct": 14.4,
+      "mean_signed_shap": -0.116991,
+      "max_positive_shap": 0.851191,
+      "max_negative_shap": -1.172926
+    },
+    {
+      "feature": "OnlineSecurity",
+      "mean_abs_shap": 0.257917,
+      "relative_importance_pct": 9.11,
+      "mean_signed_shap": -0.035628,
+      "max_positive_shap": 0.363327,
+      "max_negative_shap": -0.443729
+    },
+    {
+      "feature": "MonthlyCharges",
+      "mean_abs_shap": 0.242994,
+      "relative_importance_pct": 8.58,
+      "mean_signed_shap": -0.050428,
+      "max_positive_shap": 0.779905,
+      "max_negative_shap": -0.509152
+    },
+    {
+      "feature": "InternetService",
+      "mean_abs_shap": 0.216659,
+      "relative_importance_pct": 7.65,
+      "mean_signed_shap": -0.038873,
+      "max_positive_shap": 0.316886,
+      "max_negative_shap": -0.410873
+    },
+    {
+      "feature": "PaymentMethod",
+      "mean_abs_shap": 0.164539,
+      "relative_importance_pct": 5.81,
+      "mean_signed_shap": -0.020168,
+      "max_positive_shap": 0.301293,
+      "max_negative_shap": -0.255964
+    },
+    {
+      "feature": "TechSupport",
+      "mean_abs_shap": 0.16224,
+      "relative_importance_pct": 5.73,
+      "mean_signed_shap": -0.02841,
+      "max_positive_shap": 0.203512,
+      "max_negative_shap": -0.369784
+    },
+    {
+      "feature": "PaperlessBilling",
+      "mean_abs_shap": 0.114964,
+      "relative_importance_pct": 4.06,
+      "mean_signed_shap": -0.014821,
+      "max_positive_shap": 0.155237,
+      "max_negative_shap": -0.316795
+    },
+    {
+      "feature": "TotalCharges",
+      "mean_abs_shap": 0.103493,
+      "relative_importance_pct": 3.66,
+      "mean_signed_shap": -0.029767,
+      "max_positive_shap": 0.557428,
+      "max_negative_shap": -0.221508
+    },
+    {
+      "feature": "MultipleLines",
+      "mean_abs_shap": 0.094245,
+      "relative_importance_pct": 3.33,
+      "mean_signed_shap": -0.007857,
+      "max_positive_shap": 0.206894,
+      "max_negative_shap": -0.200066
+    },
+    {
+      "feature": "StreamingMovies",
+      "mean_abs_shap": 0.060802,
+      "relative_importance_pct": 2.15,
+      "mean_signed_shap": -0.003027,
+      "max_positive_shap": 0.165594,
+      "max_negative_shap": -0.179606
+    },
+    {
+      "feature": "OnlineBackup",
+      "mean_abs_shap": 0.060224,
+      "relative_importance_pct": 2.13,
+      "mean_signed_shap": -0.002349,
+      "max_positive_shap": 0.252697,
+      "max_negative_shap": -0.114715
+    },
+    {
+      "feature": "SeniorCitizen",
+      "mean_abs_shap": 0.040814,
+      "relative_importance_pct": 1.44,
+      "mean_signed_shap": -0.003892,
+      "max_positive_shap": 0.264557,
+      "max_negative_shap": -0.054048
+    },
+    {
+      "feature": "Dependents",
+      "mean_abs_shap": 0.030811,
+      "relative_importance_pct": 1.09,
+      "mean_signed_shap": -0.008501,
+      "max_positive_shap": 0.049633,
+      "max_negative_shap": -0.179478
+    },
+    {
+      "feature": "StreamingTV",
+      "mean_abs_shap": 0.028312,
+      "relative_importance_pct": 1.0,
+      "mean_signed_shap": -0.002915,
+      "max_positive_shap": 0.064066,
+      "max_negative_shap": -0.078124
+    },
+    {
+      "feature": "gender",
+      "mean_abs_shap": 0.018816,
+      "relative_importance_pct": 0.66,
+      "mean_signed_shap": 0.001922,
+      "max_positive_shap": 0.095221,
+      "max_negative_shap": -0.119511
+    },
+    {
+      "feature": "PhoneService",
+      "mean_abs_shap": 0.016066,
+      "relative_importance_pct": 0.57,
+      "mean_signed_shap": -0.004495,
+      "max_positive_shap": 0.115619,
+      "max_negative_shap": -0.035151
+    },
+    {
+      "feature": "DeviceProtection",
+      "mean_abs_shap": 0.009365,
+      "relative_importance_pct": 0.33,
+      "mean_signed_shap": -0.00354,
+      "max_positive_shap": 0.023769,
+      "max_negative_shap": -0.031492
+    },
+    {
+      "feature": "Partner",
+      "mean_abs_shap": 0.00217,
+      "relative_importance_pct": 0.08,
+      "mean_signed_shap": 0.00035,
+      "max_positive_shap": 0.02887,
+      "max_negative_shap": -0.012046
+    }
+  ],
+  "non_causal_note": "SHAP contributions measure how each feature shifted the trained model's predicted churn log-odds relative to the training baseline; they reflect model associations, not proven causal effects.",
+  "model_name": "xgboost_classifier",
+  "model_version": "churn-model-v2"
+}
